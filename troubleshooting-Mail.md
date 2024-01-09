@@ -20,10 +20,10 @@ Symptôme: Les employés savent consulter leurs emails via mutt, mais n'arrivent
 ---
 
 **Observation et déduction:**
-La joignabilité au serveur est correcte. Étant donné que le problème est lié à l'envoi de mail, cela m' indique que la configuration de Postfix en est sûrement la source.
+La connectivité au serveur semble fonctionner correctement. Cependant, étant donné que le problème est spécifiquement lié à l'envoi d'e-mails, cela suggère que l'origine du problème réside probablement dans la configuration de Postfix.
 
 **Description du problème:**
-Dans le fichier de configuration `main.cf`, je constate une erreur à la ligne concernant l'adresse du réseau :
+En examinant le fichier de configuration main.cf, j'ai identifié une erreur à la ligne correspondant à l'adresse du réseau.
 
 ---
 
@@ -31,7 +31,7 @@ Dans le fichier de configuration `main.cf`, je constate une erreur à la ligne c
 
 ---
 
-L'adresse du réseau acceptant les connexions SMTP étant `182.168.0.0/24`, il est donc impossible au client qui se situe sur le réseau `192.168.0.0/24` d'établir une connexion avec Postfix du serveur et donc d'envoyer des mails.
+L'adresse du réseau autorisant les connexions SMTP est définie comme 182.168.0.0/24. Cependant le client se trouve dans le réseau 192.168.0.0/24. Pour permettre au client d'établir une connexion avec Postfix sur le serveur et d'envoyer des e-mails, la configuration devrait être ajustée en conséquence
 
 **Solution:**
 Corriger l'adresse contenue dans 'mynetworks' et la remplacer par `192.168.0.0/24`.
@@ -54,7 +54,7 @@ Symptôme: Les employés se plaignent de ne pas savoir consulter leurs mails via
 - Vérification sur le serveur mail si le mail a bien été reçu dans le fichier `/var/mail/tutu` : OK
 
 **Observation et déduction:**
-Le mail envoyé est bel et bien stocké sur le serveur, mais impossible d'en accuser la réception à l'utilisateur 'tutu'. Étant donné que 'mutt' utilise 'dovecot' pour établir la réception de mail des différents utilisateurs, la première chose à faire est d'aller jeter un coup d'œil dans le fichier de configuration de 'dovecot' sur le serveur 'Mail'.
+Le courrier électronique est effectivement stocké sur le serveur, mais il n'est pas possible d'accuser réception à l'utilisateur 'tutu'. Étant donné que 'mutt' utilise 'dovecot' pour gérer la réception des e-mails pour les différents utilisateurs, la première étape consiste à examiner le fichier de configuration de 'dovecot' sur le serveur 'Mail'.
 
 **Description du problème:**
 Dans le fichier `dovecot.conf`, je constate que l'adresse de 'mail_location' est erronée. `INBOX=/etc/mail/%u`
