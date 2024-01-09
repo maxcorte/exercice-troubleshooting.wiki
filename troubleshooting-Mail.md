@@ -50,7 +50,7 @@ Symptôme: Les employés se plaignent de ne pas savoir consulter leurs mails via
 - Ping + IP du serveur pour vérifier la connectivité du serveur mail : OK
 - Envoi d'un mail via mutt sur le poste client 1 (connecté en tant qu'utilisateur toto) à l'adresse tutu@formation.lab : OK
 - Ouverture de mutt sur le poste client 2 connecté en tant que tutu : OK
-- Aucune réception de nouveau mail : KO
+- Aucune réception de nouveau mail
 - Vérification sur le serveur mail si le mail a bien été reçu dans le fichier `/var/mail/tutu` : OK
 
 **Observation et déduction:**
