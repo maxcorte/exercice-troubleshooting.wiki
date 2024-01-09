@@ -8,7 +8,7 @@
 - `ifconfig` : pour vérifier si le client possède une adresse IP conforme.
 - `dhclient` et `dhclient -r` : permettent de renouveler l'adresse IP du client pour vérifier si le serveur DHCP fonctionne correctement.
 - `ping 8.8.8.8` : pour vérifier la connectivité de l'hôte, nous avons bel et bien une connectivité.
-- `ping www.google.com` : nous constatons une erreur, probablement liée au résolveur.
+- `ping www.google.com` : je constate une erreur, probablement liée au résolveur.
 
 **Explication du bug:**
 Le client ne possède pas l'adresse du domaine serveur lorsque celui-ci reçoit une adresse du serveur DHCP. Il faut donc modifier le fichier de configuration du DHCP pour que celui-ci communique l'adresse du resolver lorsqu'il distribue les adresses aux clients.
