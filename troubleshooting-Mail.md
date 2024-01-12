@@ -11,6 +11,12 @@ Symptôme: Les employés savent consulter leurs emails via mutt, mais n'arrivent
 **Outils utilisés et résultats collectés:**
 - Vérification de l'état des différents serveurs à l'aide des commandes (`ps -A` et `netstat -nltp`) : OK
 - Ping + IP du serveur pour vérifier la connectivité du serveur mail : OK
+-Je connecte sur le poste client 1 en tant que "toto": OK -----> trace wireshark
+
+---
+![mail](https://github.com/maxcorte/exercice-troubleshooting/assets/147084320/e9b6bc9c-937a-470a-b017-68993a663a07)
+---
+
 - Envoi d'un mail via mutt sur le poste client 1 (connecté en tant qu'utilisateur toto) : SMTP session failed.
 
 ---
@@ -30,8 +36,12 @@ En examinant le fichier de configuration main.cf, j'ai identifié une erreur à 
 ![2](https://github.com/maxcorte/exercice-troubleshooting/assets/147084320/47eab258-1795-42cb-bc54-3fc0a6c5f2fa)
 
 ---
+Je fait une trace wireshark et je me focalise sur le SMTP et bingo :
 
-L'adresse du réseau autorisant les connexions SMTP est définie comme 182.168.0.0/24. Cependant le client se trouve dans le réseau 192.168.0.0/24. Pour permettre au client d'établir une connexion avec Postfix sur le serveur et d'envoyer des e-mails, la configuration devrait être ajustée en conséquence
+---
+![mail2](https://github.com/maxcorte/exercice-troubleshooting/assets/147084320/5a15e269-ca9c-4eac-b2cc-9bbb7b7b7258)
+---
+Il y a une erreur au niveau du SMTP. L'adresse du réseau autorisant les connexions SMTP est définie comme 182.168.0.0/24. Cependant le client se trouve dans le réseau 192.168.0.0/24. Pour permettre au client d'établir une connexion avec Postfix sur le serveur et d'envoyer des e-mails.
 
 **Solution:**
 Corriger l'adresse contenue dans 'mynetworks' et la remplacer par `192.168.0.0/24`.
@@ -75,8 +85,13 @@ Le dossier `/var/mail` est le répertoire par défaut de réception de mails des
 
 ---
 
-Relancer le processus 'dovecot' et relancer 'mutt' chez l'utilisateur tutu
+Je relance le processus 'dovecot' et 'mutt' chez l'utilisateur tutu et je tente une connection.
 
+---
+![mail3](https://github.com/maxcorte/exercice-troubleshooting/assets/147084320/48b3dff5-cc3d-4bcb-861a-98d8f6450fdb)-
+---
+
+Tout ce passe bien :)
 ---
 
 ![5](https://github.com/maxcorte/exercice-troubleshooting/assets/147084320/332f7e7d-dba8-4f60-8fc6-59a539a61832)
