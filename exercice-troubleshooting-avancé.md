@@ -12,10 +12,6 @@ Le directeur a l'habitude d'accéder au site web interne de l'entreprise en tapa
 
 - **PS**: Affiche les informations des processus en cours. J'ai ajouté l'argument -A pour voir les processus de tous les utilisateurs. J'ai utilisé cette commande pour pouvoir tuer le DHCP et le relancer par la suite avec la nouvelle configuration.
 
----
-![1](https://github.com/maxcorte/exercice-troubleshooting/assets/147084320/4e41c7d4-c92f-487c-bdf6-54c2591a2839)
----
-
 - **links**: Cette commande permet d'ouvrir un site web à partir d'une URL en ligne de commande. Cela confirme le bon fonctionnement de la connexion (de la part du DNS, SOA et serveur web). J’ai utilisé cette commande pour vérifier si mon client sait bien se connecter au site web http://www.woodytoys.lab/ et http://www/.
 
 - **Wireshark**: Cette application permet d'analyser les paquets qui sont envoyés sur le réseau et de lire leur contenu. Cela facilite la détection d'erreurs dans le protocole et vérifier ce qu'il envoie.
